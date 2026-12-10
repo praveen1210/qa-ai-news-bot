@@ -1,0 +1,33 @@
+# Each feed: name (shown on the card), url (RSS or Atom), category.
+# category must be one of: Testing tools, Testing practice, AI
+# Add or remove feeds here — no code change needed.
+feeds:
+  - name: Playwright releases
+    url: https://github.com/microsoft/playwright/releases.atom
+    category: Testing tools
+  - name: Selenium blog
+    # /blog/index.xml now 404s; the site-wide feed carries the dated blog posts
+    # (undated doc pages fall outside the freshness window).
+    url: https://www.selenium.dev/index.xml
+    category: Testing tools
+  - name: Cypress releases
+    url: https://github.com/cypress-io/cypress/releases.atom
+    category: Testing tools
+  - name: Rest Assured releases
+    url: https://github.com/rest-assured/rest-assured/releases.atom
+    category: Testing tools
+  - name: Google Testing Blog
+    url: https://testing.googleblog.com/feeds/posts/default
+    category: Testing practice
+  - name: OpenAI news
+    url: https://openai.com/news/rss.xml
+    category: AI
+  - name: Google AI blog
+    url: https://blog.google/technology/ai/rss/
+    category: AI
+  - name: Hugging Face blog
+    url: https://huggingface.co/blog/feed.xml
+    category: AI
+  - name: GitHub Changelog
+    url: https://github.blog/changelog/feed/
+    category: AI

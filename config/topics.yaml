@@ -1,0 +1,39 @@
+# Pre-ranking config. Matching is case-insensitive on title + summary.
+# keywords: each match adds `keyword_weight` to an item's score.
+# include:  each match adds `include_weight` (strong signals).
+# exclude:  any match drops the item entirely.
+keyword_weight: 1
+include_weight: 3
+max_candidates: 30   # candidates sent to the LLM
+max_per_source: 8    # so one busy feed can't crowd out the rest
+
+keywords:
+  - playwright
+  - selenium
+  - cypress
+  - rest assured
+  - api testing
+  - test automation
+  - flaky
+  - cucumber
+  - bdd
+  - jenkins
+  - azure devops
+  - ci/cd
+  - llm
+  - agent
+  - copilot
+  - claude
+  - gemini
+  - gpt
+  - ai testing
+
+include:
+  - release
+  - testing
+
+exclude:
+  - hiring
+  - webinar
+  - sponsored
+  - "chore:"      # internal sub-package release notes (e.g. Cypress monorepo)

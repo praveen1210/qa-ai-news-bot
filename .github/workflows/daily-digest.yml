@@ -1,0 +1,59 @@
+name: Daily digest
+
+on:
+  schedule:
+    - cron: "30 3 * * 1-5" # 09:00 IST, Monday to Friday
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the card instead of posting"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # commit data/seen.json
+  models: read # GitHub Models
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build and post digest
+        env:
+          PYTHONPATH: src
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODEL_NAME: ${{ vars.MODEL_NAME }}
+          MAX_ITEMS: ${{ vars.MAX_ITEMS }}
+          LOOKBACK_HOURS: ${{ vars.LOOKBACK_HOURS }}
+          POST_WHEN_EMPTY: ${{ vars.POST_WHEN_EMPTY }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: python -m newsbot.main
+
+      - name: Commit seen.json
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "qa-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/seen.json
+          if git diff --cached --quiet; then
+            echo "seen.json unchanged"
+          else
+            git commit -m "chore: update seen.json [skip ci]"
+            git push
+          fi
